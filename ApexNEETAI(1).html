@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b6e5f">
+<title>ApexNEETAI – NEET-UG Preparation</title>
+<meta name="description" content="ApexNEETAI: NCERT Biology, Physics and Chemistry doubt solving for NEET-UG.">
+<script>
+/* Default config. Admin Settings override these and persist in localStorage. */
+window.APEX_CONFIG={geminiKey:"",geminiModel:"gemini-1.5-flash",openaiKey:"",openaiModel:"gpt-4o-mini",stripePub:"",checkoutUrl:"",chatUrl:"/api/chat"};
+</script>
+<style>
+:root{--warn:#b3261e}
+:root,[data-theme=classic]{--bg:#f4f8f6;--ink:#10302f;--mut:#5b7573;--pan:#ffffff;--ac:#0b6e5f;--ac2:#e8f4ef;--ln:#d3e2dc;--on:#ffffff}
+[data-theme=midnight]{--bg:#0d1a19;--ink:#e3f0ec;--mut:#8fb0aa;--pan:#142624;--ac:#3cc4a8;--ac2:#1b3431;--ln:#27413e;--on:#062520}
+[data-theme=emerald]{--bg:#eef7ee;--ink:#12351f;--mut:#4f6f58;--pan:#ffffff;--ac:#1b7a3a;--ac2:#dff0e2;--ln:#c3dcc8;--on:#ffffff}
+[data-theme=crimson]{--bg:#fbf2f3;--ink:#3a1218;--mut:#7a5057;--pan:#ffffff;--ac:#a31d35;--ac2:#f7e0e4;--ln:#e6c7cc;--on:#ffffff}
+[data-theme=ocean]{--bg:#eef5fb;--ink:#0f2a44;--mut:#50708f;--pan:#ffffff;--ac:#1565c0;--ac2:#dfeaf7;--ln:#c5d7ea;--on:#ffffff}
+[data-theme=paper]{--bg:#f6efe1;--ink:#3b3224;--mut:#7d6f58;--pan:#fffaf0;--ac:#8a5a2b;--ac2:#efe3cc;--ln:#dccfb2;--on:#ffffff}
+[data-theme=contrast]{--bg:#ffffff;--ink:#000000;--mut:#222222;--pan:#ffffff;--ac:#000000;--ac2:#ffee00;--ln:#000000;--on:#ffffff}
+[data-theme=amber]{--bg:#fff6e3;--ink:#3d2a05;--mut:#7d6330;--pan:#fffdf6;--ac:#9a5b00;--ac2:#fbe8bd;--ln:#ecd49a;--on:#ffffff}
+[data-theme=lavender]{--bg:#f3f0fa;--ink:#2a2147;--mut:#685f8a;--pan:#ffffff;--ac:#6a4fc2;--ac2:#e7e1f6;--ln:#d3cae9;--on:#ffffff}
+[data-theme=amoled]{--bg:#000000;--ink:#e8e8e8;--mut:#8a8a8a;--pan:#0a0a0a;--ac:#00e0a0;--ac2:#111111;--ln:#222222;--on:#000000}
+#brand{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.lt{width:11px;height:11px;border-radius:50%;opacity:.28;display:inline-block;box-shadow:0 0 0 1px #0003}.lt.on{opacity:1;animation:bl 1s ease-in-out infinite}@keyframes bl{0%,100%{opacity:1}50%{opacity:.15}}
+dialog{background:var(--pan);color:var(--ink);border:1px solid var(--ln);border-radius:12px;max-width:90vw;width:340px}dialog::backdrop{background:#0006}
+.sw{flex:1 1 44%;border:2px solid var(--ln);text-align:left}.sw.on{border-color:var(--ac);font-weight:bold}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:15px/1.5 Georgia,'Iowan Old Style',serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--ac);color:var(--on);border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+button.g{background:var(--ac2);color:var(--ink);border:1px solid var(--ln)}button.d{background:var(--warn);color:#fff}
+input,select,textarea{background:var(--pan);border:1px solid var(--ln);border-radius:8px;padding:8px;width:100%}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--ac);color:var(--on);padding-top:max(10px,env(safe-area-inset-top))}
+header h1{font-size:19px;margin:0;flex:1;letter-spacing:.3px}header button{background:#ffffff26}
+#wrap{flex:1;display:flex;min-height:0;position:relative}
+aside{width:290px;background:var(--pan);border-right:1px solid var(--ln);overflow:auto;padding:10px;flex-shrink:0}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+nav button.on{background:var(--ac);color:var(--on)}
+details{margin:6px 0}summary{cursor:pointer;font-weight:bold;padding:4px 0}
+.ch{display:block;width:100%;text-align:left;background:none;color:var(--ink);padding:5px 8px;border-radius:6px;font-size:14px}
+.ch:hover,.ch.on{background:var(--ac2)}.sub{color:var(--mut);font-size:12px;margin:6px 0 2px}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+.view{display:none;flex:1;min-height:0;flex-direction:column;padding:12px;overflow:auto}.view.on{display:flex}
+#msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.m{max-width:86%;padding:9px 12px;border-radius:12px;background:var(--pan);border:1px solid var(--ln);white-space:pre-wrap}
+.m.u{align-self:flex-end;background:var(--ac);color:var(--on);border:0}
+#bar{display:flex;gap:6px;margin-top:8px;align-items:flex-end}#bar textarea{resize:none;height:44px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.card{background:var(--pan);border:1px solid var(--ln);border-radius:10px;padding:12px;margin-bottom:10px}
+.card h3{margin:0 0 8px}label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+canvas{background:#fff;border:1px solid var(--ln);border-radius:10px;touch-action:none;width:100%;flex:1;min-height:300px}
+.tier{flex:1;min-width:70px;text-align:center}.tier.on{background:var(--ac);color:var(--on)}
+#menu{display:none}
+@media(max-width:760px){aside{position:absolute;inset:0 25% 0 0;z-index:5;width:auto;display:none;box-shadow:4px 0 20px #0004}aside.open{display:block}#menu{display:inline-block}}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:6px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+html{-webkit-tap-highlight-color:transparent}body{overscroll-behavior-y:contain}button{touch-action:manipulation;min-height:36px}input,textarea,select{font-size:16px}
+.sw{flex:1 1 100%;display:flex;align-items:center;gap:10px}.chips{display:inline-flex;border:1px solid var(--ln);border-radius:6px;overflow:hidden}.chips i{width:18px;height:22px;display:block}
+dialog{max-height:88vh;overflow:auto}
+#v-board.on{position:fixed;inset:0;z-index:30;background:var(--bg);padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+#kb{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:41;width:54px;height:54px;border-radius:50%;font-size:24px;padding:0}
+#kc{display:none;position:fixed;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:40;width:min(330px,94vw);max-height:78vh;overflow:auto;background:var(--pan);border:1px solid var(--ln);border-radius:12px;padding:10px;box-shadow:0 6px 24px #0005}#kc.open{display:block}
+#kd{text-align:right;font-size:22px;margin-bottom:2px}#kg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}#kg button{padding:8px 0;min-height:42px;font-size:16px}#kg .eq{grid-column:1/-1}
+</style></head><body>
+<header><button id="menu" aria-label="Menu">☰</button><h1 id="brand">ApexNEETAI</h1><span id="net" style="display:flex;gap:5px" role="img" aria-label="Internet speed indicator"><i class="lt" id="nG" style="background:#2ecc71" title="Fast"></i><i class="lt" id="nY" style="background:#f5c518" title="Medium"></i><i class="lt" id="nR" style="background:#e53935" title="Low"></i></span><span id="subst" style="font-size:12px"></span><button id="engBtn"></button><button id="gear" aria-label="Settings">⚙</button></header><dialog id="set"><h3 style="margin:0 0 8px">Theme</h3><div class="row" id="themes"></div><div class="row"><button class="g" id="pv2">Privacy &amp; Terms</button><button class="g" id="sx">Close</button></div></dialog>
+<div id="wrap">
+<aside id="side">
+<nav id="nav"></nav>
+<input id="q" type="search" placeholder="Search NEET Chapter or Topic..." aria-label="Search NEET chapter or topic">
+<div id="syl"></div>
+</aside>
+<main>
+<section class="view on" id="v-chat">
+<div class="sub" id="ctx">No chapter selected. Ask any NEET question.</div>
+<div id="msgs"></div>
+<div id="bar"><textarea id="inp" placeholder="Ask an NCERT doubt, numerical or mechanism..."></textarea><button id="send">Send</button></div>
+</section>
+<section class="view" id="v-board">
+<h2 style="margin:0 0 6px">Diagram Practice Board</h2>
+<div class="row"><span id="cols"></span>
+<label style="margin:0">Size</label><input id="sz" type="range" min="1" max="24" value="3" style="width:110px">
+<button class="g" id="er">Eraser</button><button class="g" id="un">Undo</button><button class="g" id="re">Redo</button><button class="g" id="cl">Clear canvas</button><button id="sv">Save drawing</button><button class="g" id="bx">✕ Exit</button></div>
+<canvas id="cv"></canvas>
+<button id="kb" aria-label="Calculator" title="Calculator">🧮</button>
+<div id="kc" role="dialog" aria-label="Calculator"><input id="kd" readonly aria-label="Calculator display" placeholder="0"><div class="sub" id="kr">&nbsp;</div><div id="kg"></div></div>
+</section>
+<section class="view" id="v-hist"><h2 style="margin:0 0 6px">Chat History</h2>
+<div class="sub">Stored only on this device. Nobody else, including the creator, can read it.</div>
+<div class="row"><button class="d" id="clrAll">Clear All History</button><button class="g" id="newChat">New chat</button></div><div id="hl"></div></section>
+<section class="view" id="v-sub"><h2 style="margin:0 0 6px">Subscription</h2><div id="subBody"></div></section>
+<section class="view" id="v-admin"><h2 style="margin:0 0 6px">Creator settings</h2><div id="admBody"></div></section>
+</main></div>
+<footer>© ApexNEETAI · NEET-UG Medical Entrance Preparation · NCERT Class 11 &amp; 12 · <a href="#" id="pv" style="color:var(--ac)">Privacy &amp; Terms</a></footer>
+<dialog id="pvd"><h3 style="margin:0 0 8px">Privacy &amp; Terms</h3><div style="font-size:14px;max-height:55vh;overflow:auto">
+<p><b>Your chats stay on your device.</b> Chat history is saved only in this browser or app. We cannot see it, and the creator cannot see it. You can delete one chat or clear everything in Chat History.</p>
+<p><b>Questions go to an AI service.</b> To answer, your question is sent through our server to Google Gemini (or OpenAI if you choose ChatGPT). Please do not enter personal details.</p>
+<p><b>Payments</b> are handled by Stripe. We do not store card details.</p>
+<p><b>Study aid only.</b> ApexNEETAI is for NEET-UG preparation. AI answers can contain mistakes, so verify with NCERT. It is not medical advice.</p>
+<p><b>Fair use.</b> Do not misuse, copy or resell the service. Subscriptions keep the price and duration shown at purchase until they expire.</p></div>
+<div class="row"><button id="pvx">Close</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s),LS=localStorage;
+const get=(k,d)=>{try{const v=LS.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set=(k,v)=>LS.setItem(k,JSON.stringify(v));
+const cfg=()=>Object.assign({},window.APEX_CONFIG,get('apex_cfg',{}));
+const SYL={
+"Biology":{"Class 11":["The Living World","Biological Classification","Plant Kingdom","Animal Kingdom","Morphology of Flowering Plants","Anatomy of Flowering Plants","Structural Organisation in Animals","Cell: The Unit of Life","Biomolecules","Cell Cycle and Cell Division","Photosynthesis in Higher Plants","Respiration in Plants","Plant Growth and Development","Breathing and Exchange of Gases","Body Fluids and Circulation","Excretory Products and Elimination","Locomotion and Movement","Neural Control and Coordination","Chemical Coordination and Integration"],
+"Class 12":["Sexual Reproduction in Flowering Plants","Human Reproduction","Reproductive Health","Principles of Inheritance and Variation","Molecular Basis of Inheritance","Evolution","Human Health and Disease","Microbes in Human Welfare","Biotechnology: Principles and Processes","Biotechnology and its Applications","Organisms and Populations","Ecosystem","Biodiversity and Conservation"]},
+"Physics":{"Class 11":["Units and Measurements","Motion in a Straight Line","Motion in a Plane","Laws of Motion","Work, Energy and Power","System of Particles and Rotational Motion","Gravitation","Mechanical Properties of Solids","Mechanical Properties of Fluids","Thermal Properties of Matter","Thermodynamics","Kinetic Theory","Oscillations","Waves"],
+"Class 12":["Electric Charges and Fields","Electrostatic Potential and Capacitance","Current Electricity","Moving Charges and Magnetism","Magnetism and Matter","Electromagnetic Induction","Alternating Current","Electromagnetic Waves","Ray Optics","Wave Optics","Dual Nature of Radiation and Matter","Atoms","Nuclei","Semiconductor Electronics"]},
+"Chemistry":{"Physical":["Some Basic Concepts of Chemistry","Structure of Atom","States of Matter","Chemical Thermodynamics","Equilibrium","Redox Reactions","Solutions","Electrochemistry","Chemical Kinetics"],
+"Organic":["General Organic Chemistry (GOC)","Hydrocarbons","Haloalkanes and Haloarenes","Alcohols, Phenols and Ethers","Aldehydes, Ketones and Carboxylic Acids","Amines","Biomolecules (Chemistry)"],
+"Inorganic":["Periodic Classification","Chemical Bonding","s-Block Elements","p-Block Elements","d- and f-Block Elements","Coordination Compounds"]}};
+let sel=null,engine=get('apex_engine','gemini'),curId=null;
+/* ---------- nav & syllabus ---------- */
+const VIEWS=[["chat","Chat"],["board","Diagram Board"],["hist","Chat History"],["sub","Subscription"],["admin","Admin"]];
+function show(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));
+document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
+$('#side').classList.remove('open');if(v=='hist')renderHist();if(v=='sub')renderSub();if(v=='admin')renderAdmin();if(v=='board')sizeCv()}
+$('#nav').innerHTML=VIEWS.map(([k,n])=>`<button class="g" data-v="${k}">${n}</button>`).join('');
+$('#nav').onclick=e=>e.target.dataset.v&&show(e.target.dataset.v);
+$('#menu').onclick=()=>$('#side').classList.toggle('open');
+function renderSyl(){const f=$('#q').value.trim().toLowerCase();let h='';
+for(const s in SYL){let sh='';for(const g in SYL[s]){const l=SYL[s][g].filter(c=>!f||c.toLowerCase().includes(f)||s.toLowerCase().includes(f));
+if(l.length)sh+=`<div class="sub">${s=='Chemistry'?g:'Class '+g.slice(6)+' NCERT'}</div>`+l.map(c=>`<button class="ch${sel==s+'|'+c?' on':''}" data-c="${s}|${c}">${c}</button>`).join('')}
+if(sh)h+=`<details ${f?'open':''}><summary>${s}</summary>${sh}</details>`}
+$('#syl').innerHTML=h||'<div class="sub">No matching chapter.</div>'}
+$('#q').oninput=renderSyl;
+$('#syl').onclick=e=>{const c=e.target.dataset.c;if(!c)return;sel=c;const[s,n]=c.split('|');$('#ctx').textContent=`Focus: ${s} – ${n}`;show('chat');renderSyl();$('#inp').value=`Explain "${n}" line by line from NCERT with key NEET points.`;$('#inp').focus()};
+/* ---------- chat ---------- */
+const threads=()=>get('apex_threads',[]);
+function cur(){let t=threads(),c=t.find(x=>x.id==curId);if(!c){c={id:Date.now(),title:'New chat',msgs:[]};t.unshift(c);set('apex_threads',t);curId=c.id}return c}
+function save(c){const t=threads().filter(x=>x.id!=c.id);t.unshift(c);set('apex_threads',t)}
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fmt=s=>esc(s).replace(/^#+\s*/gm,'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function paint(){const c=threads().find(x=>x.id==curId);$('#msgs').innerHTML=(c&&c.msgs.length?c.msgs:[{r:'m',t:'Hi! I am ApexNEETAI. Pick a chapter on the left or ask a NEET doubt directly.'}]).map(m=>`<div class="m ${m.r=='u'?'u':''}">${fmt(m.t)}</div>`).join('');$('#msgs').scrollTop=1e9}
+const SYS="You are ApexNEETAI, an expert NEET-UG tutor for NCERT Class 11 and 12 Biology, Physics and Chemistry only. Give accurate, concise answers with NCERT line-level references, stepwise numericals with units, and reaction mechanisms where relevant. Politely decline non-NEET topics. Match answer length to the question: short and clear for simple questions; complete, structured, step-by-step answers for detailed, numerical, mechanism or deep NEET questions. Be direct, no filler.";
+async function ask(hist){const k=cfg();let pe=null;
+if(k.chatUrl){try{const r=await fetch(k.chatUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({engine,messages:hist.slice(-12).map(m=>({r:m.r=='u'?'u':'a',t:m.t}))})});
+if(r.ok){const j=await r.json();if(j.text)return j.text}else if(r.status!=404&&r.status!=405){const j=await r.json().catch(()=>({}));pe=j.error||('server '+r.status)}}catch(e){}}
+if(engine=='openai'?k.openaiKey:k.geminiKey)return askDirect(hist);
+throw Error(pe||'AI service is not connected yet')}
+async function askDirect(hist){const k=cfg();
+if(engine=='openai'){if(!k.openaiKey)throw Error('Add your OpenAI key in Admin settings.');
+const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+k.openaiKey},body:JSON.stringify({model:k.openaiModel,messages:[{role:'system',content:SYS},...hist.map(m=>({role:m.r=='u'?'user':'assistant',content:m.t}))]})});
+const j=await r.json();if(!r.ok)throw Error(j.error?.message||r.status);return j.choices[0].message.content}
+if(!k.geminiKey)throw Error('Add your Gemini API key in Admin settings (or in APEX_CONFIG at the top of this file).');
+const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${k.geminiModel}:generateContent?key=${encodeURIComponent(k.geminiKey)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:hist.map(m=>({role:m.r=='u'?'user':'model',parts:[{text:m.t}]})),generationConfig:{temperature:.3,maxOutputTokens:2048}})});
+const j=await r.json();if(!r.ok)throw Error(j.error?.message||r.status);return j.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||'No answer returned.'}
+async function send(){const v=$('#inp').value.trim();if(!v)return;$('#inp').value='';const c=cur();
+c.msgs.push({r:'u',t:(sel?`[${sel.replace('|',' – ')}] `:'')+v});if(c.title=='New chat')c.title=v.slice(0,40);save(c);paint();
+$('#send').disabled=true;const hold=document.createElement('div');hold.className='m';hold.textContent='Thinking…';$('#msgs').append(hold);
+try{c.msgs.push({r:'a',t:await ask(c.msgs)})}catch(e){c.msgs.push({r:'a',t:'Sorry, I could not answer just now ('+e.message+'). Please try again in a moment.'})}
+save(c);paint();$('#send').disabled=false}
+$('#send').onclick=send;$('#inp').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+function engLabel(){$('#engBtn').textContent=engine=='gemini'?'Switch to ChatGPT':'Back to Gemini'}
+$('#engBtn').onclick=()=>{engine=engine=='gemini'?'openai':'gemini';set('apex_engine',engine);engLabel()};
+/* ---------- history ---------- */
+function renderHist(){const t=threads();$('#hl').innerHTML=t.length?t.map(x=>`<div class="card row"><b style="flex:1;cursor:pointer" data-o="${x.id}">${esc(x.title)}</b><button class="d" data-x="${x.id}">Delete</button></div>`).join(''):'<div class="sub">No saved chats yet.</div>'}
+$('#hl').onclick=e=>{const o=e.target.dataset.o,x=e.target.dataset.x;if(o){curId=+o;paint();show('chat')}if(x){set('apex_threads',threads().filter(t=>t.id!=x));if(curId==x)curId=null;renderHist();paint()}};
+$('#clrAll').onclick=()=>{if(confirm('Delete all chat history on this device?')){set('apex_threads',[]);curId=null;renderHist();paint()}};
+$('#newChat').onclick=()=>{curId=null;paint();show('chat')};
+/* ---------- diagram board ---------- */
+const cv=$('#cv'),cx=cv.getContext('2d');let col='#111111',erase=false,draw=false,undo=[],redo=[];
+$('#cols').innerHTML=['#111111','#d32f2f','#1976d2','#2e7d32','#f9a825','#7b1fa2'].map(c=>`<button data-k="${c}" aria-label="Pen ${c}" style="background:${c};width:28px;height:28px;padding:0"></button>`).join(' ');
+$('#cols').onclick=e=>{if(e.target.dataset.k){col=e.target.dataset.k;erase=false}};$('#er').onclick=()=>erase=!erase;
+function sizeCv(){const d=cx.getImageData(0,0,cv.width,cv.height),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h;cx.fillStyle='#fff';cx.fillRect(0,0,w,h);if(d.width>1)cx.putImageData(d,0,0)}}
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const snap=()=>{undo.push(cx.getImageData(0,0,cv.width,cv.height));if(undo.length>40)undo.shift();redo=[]};
+cv.onpointerdown=e=>{sizeCv();snap();draw=true;cv.setPointerCapture(e.pointerId);const[x,y]=pos(e);cx.beginPath();cx.moveTo(x,y);cx.lineCap=cx.lineJoin='round';cx.lineWidth=+$('#sz').value*(erase?3:1);cx.strokeStyle=erase?'#fff':col;cx.lineTo(x+.1,y+.1);cx.stroke()};
+cv.onpointermove=e=>{if(!draw)return;const[x,y]=pos(e);cx.lineTo(x,y);cx.stroke()};cv.onpointerup=cv.onpointercancel=()=>draw=false;
+$('#un').onclick=()=>{if(undo.length){redo.push(cx.getImageData(0,0,cv.width,cv.height));cx.putImageData(undo.pop(),0,0)}};
+$('#re').onclick=()=>{if(redo.length){undo.push(cx.getImageData(0,0,cv.width,cv.height));cx.putImageData(redo.pop(),0,0)}};
+$('#cl').onclick=()=>{snap();cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height)};
+$('#sv').onclick=()=>{const a=document.createElement('a');a.download='ApexNEETAI-diagram.png';a.href=cv.toDataURL('image/png');a.click()};
+addEventListener('resize',sizeCv);
+/* ---------- subscription (price & duration locked at purchase) ---------- */
+const plan=()=>Object.assign({price:99,days:30},get('apex_plan',{}));
+const mySub=()=>get('apex_mysub',null),active=()=>{const s=mySub();return s&&s.end>Date.now()?s:null};
+function renderSub(){const p=plan(),s=active();
+$('#subBody').innerHTML=(s?`<div class="card"><h3>Active</h3>You paid ₹${s.price} for ${s.days} day(s). Valid until ${new Date(s.end).toLocaleString()}.<br>Price and duration are locked until this period ends.</div>`:'')+
+`<div class="card"><h3>ApexNEETAI Premium</h3>₹${p.price} for ${p.days} day(s)<div class="row"><button id="buy">${s?'Renew after expiry':'Subscribe'}</button></div><div class="sub" id="bmsg"></div></div>`;
+$('#buy').onclick=async()=>{if(s){$('#bmsg').textContent='You already have an active plan.';return}const k=cfg();
+if(k.checkoutUrl){try{const r=await fetch(k.checkoutUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({price:p.price,days:p.days})});const j=await r.json();if(j.url){location.href=j.url;return}throw Error(j.error||'No checkout URL')}catch(e){$('#bmsg').textContent='Checkout failed: '+e.message;return}}
+if(confirm('Stripe backend not connected yet. Activate in TEST mode?')){set('apex_mysub',{price:p.price,days:p.days,end:Date.now()+p.days*864e5});renderSub();subLbl()}}}
+function subLbl(){const s=active();$('#subst').textContent=s?'Premium until '+new Date(s.end).toLocaleDateString():''}
+/* ---------- admin: hashed password, 3-strike 30-min lockout ---------- */
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('apexneetai:'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+let authed=false,tick;
+function renderAdmin(){clearInterval(tick);const A=get('apex_admin',null),B=$('#admBody');
+if(authed)return panel();
+if(!A){B.innerHTML=`<div class="card"><h3>Set creator password</h3><div class="sub">No default password exists. Choose one (min 8 characters).</div><input id="p1" type="password" placeholder="New password"><div class="row"><button id="ps">Save password</button></div><div class="sub" id="pm"></div></div>`;
+$('#ps').onclick=async()=>{const v=$('#p1').value;if(v.length<8){$('#pm').textContent='Use at least 8 characters.';return}set('apex_admin',{h:await sha(v),f:0,lock:0});authed=true;panel()};return}
+const left=()=>Math.max(0,A.lock-Date.now());
+const paintLock=()=>{const l=left();if(l>0){const m=Math.floor(l/6e4),s=Math.floor(l%6e4/1e3);B.innerHTML=`<div class="card"><h3>Admin locked</h3>Too many wrong attempts. Try again in ${m}:${String(s).padStart(2,'0')}.</div>`}else{clearInterval(tick);form()}};
+const form=()=>{B.innerHTML=`<div class="card"><h3>Admin login</h3><input id="pw" type="password" placeholder="Password"><div class="row"><button id="lg">Log in</button></div><div class="sub" id="pm"></div></div>`;
+$('#lg').onclick=async()=>{const a=get('apex_admin');if(a.lock>Date.now())return renderAdmin();
+if(await sha($('#pw').value)==a.h){a.f=0;set('apex_admin',a);authed=true;panel()}else{a.f++;if(a.f>=3){a.f=0;a.lock=Date.now()+18e5}set('apex_admin',a);if(a.lock>Date.now())renderAdmin();else $('#pm').textContent=`Wrong password. ${3-a.f} attempt(s) left.`}}};
+if(left()>0){A.lock=get('apex_admin').lock;paintLock();tick=setInterval(()=>{A.lock=get('apex_admin').lock;paintLock()},1e3)}else form()}
+function panel(){const k=cfg(),p=plan(),T=[49,99,149,199],pre=[1,15,30,45];
+$('#admBody').innerHTML=`<div class="card"><h3>AI keys</h3>
+<label>Gemini API key (optional if the server has GEMINI_API_KEY)</label><input id="gk" value="${esc(k.geminiKey||'')}">
+<label>Gemini model</label><input id="gm" value="${esc(k.geminiModel)}">
+<label>OpenAI key (optional if the server has OPENAI_API_KEY)</label><input id="ok" value="${esc(k.openaiKey||'')}">
+<label>OpenAI model</label><input id="om" value="${esc(k.openaiModel)}"></div>
+<div class="card"><h3>Subscription for new purchases</h3><div class="row" id="tiers">${T.map(t=>`<button class="tier g${p.price==t?' on':''}" data-t="${t}">₹${t}</button>`).join('')}</div>
+<label>Duration</label><select id="dur">${[1,15,30,45].map(d=>`<option value="${d}"${p.days==d?' selected':''}>${d==1?'1 Day (testing)':d==30?'30 Days (1 Month)':d+' Days'}</option>`).join('')}<option value="c"${pre.includes(p.days)?'':' selected'}>Custom</option></select>
+<input id="cd" type="number" min="1" placeholder="Custom days" value="${pre.includes(p.days)?'':p.days}" style="margin-top:6px"></div>
+<div class="card"><h3>Stripe</h3><label>Publishable key</label><input id="sp" value="${esc(k.stripePub||'')}">
+<label>Checkout endpoint (your server, see server.js)</label><input id="cu" placeholder="https://your-server/create-checkout-session" value="${esc(k.checkoutUrl||'')}">
+<div class="sub">Keep the Stripe Secret Key in server environment variable STRIPE_SECRET_KEY, never in a browser.</div></div>
+<div class="card"><h3>Change password</h3><input id="np" type="password" placeholder="New password (8+)"></div>
+<div class="row"><button id="sa">Save all</button><button class="g" id="lo">Log out</button></div><div class="sub" id="am"></div>`;
+let price=p.price;$('#tiers').onclick=e=>{if(e.target.dataset.t){price=+e.target.dataset.t;document.querySelectorAll('.tier').forEach(b=>b.classList.toggle('on',+b.dataset.t==price))}};
+$('#lo').onclick=()=>{authed=false;renderAdmin()};
+$('#sa').onclick=async()=>{const d=$('#dur').value=='c'?Math.max(1,Math.floor(+$('#cd').value)||0):+$('#dur').value;if(!d){$('#am').textContent='Enter valid custom days.';return}
+set('apex_cfg',{geminiKey:$('#gk').value.trim(),geminiModel:$('#gm').value.trim()||'gemini-1.5-flash',openaiKey:$('#ok').value.trim(),openaiModel:$('#om').value.trim()||'gpt-4o-mini',stripePub:$('#sp').value.trim(),checkoutUrl:$('#cu').value.trim()});
+set('apex_plan',{price,days:d});const n=$('#np').value;if(n){if(n.length<8){$('#am').textContent='Password needs 8+ characters.';return}const a=get('apex_admin');a.h=await sha(n);set('apex_admin',a)}
+$('#am').textContent='Saved. Existing subscribers keep their locked price and duration.'}}
+/* ---------- themes ---------- */
+const THEMES=[["classic","Classic Light"],["midnight","Midnight Dark"],["emerald","NCERT Emerald"],["crimson","Medical Crimson"],["ocean","Ocean Blue"],["paper","Warm Paper"],["contrast","High Contrast"],["amber","Solar Amber"],["lavender","Lavender Focus"],["amoled","Amoled Stealth"]];
+function theme(n){document.documentElement.dataset.theme=n;set('apex_theme',n);$('#themes').innerHTML=THEMES.map(([k,l])=>`<button class="g sw${k==n?' on':''}" data-th="${k}"><span class="chips">${SW[k].map(c=>`<i style="background:${c}"></i>`).join('')}</span>${l}</button>`).join('')}
+const SW={classic:['#f4f8f6','#0b6e5f','#e8f4ef'],midnight:['#0d1a19','#3cc4a8','#1b3431'],emerald:['#eef7ee','#1b7a3a','#dff0e2'],crimson:['#fbf2f3','#a31d35','#f7e0e4'],ocean:['#eef5fb','#1565c0','#dfeaf7'],paper:['#f6efe1','#8a5a2b','#efe3cc'],contrast:['#ffffff','#000000','#ffee00'],amber:['#fff6e3','#9a5b00','#fbe8bd'],lavender:['#f3f0fa','#6a4fc2','#e7e1f6'],amoled:['#000000','#00e0a0','#111111']};
+$('#themes').onclick=e=>{const b=e.target.closest('[data-th]');if(b)theme(b.dataset.th)};
+$('#pv').onclick=e=>{e.preventDefault();$('#pvd').showModal()};$('#pv2').onclick=()=>{$('#set').close();$('#pvd').showModal()};$('#pvx').onclick=()=>$('#pvd').close();
+$('#bx').onclick=()=>{$('#kc').classList.remove('open');show('chat')};
+/* ---------- calculator ---------- */
+const KEYS=[['sin(','sin'],['cos(','cos'],['tan(','tan'],['log(','log'],['ln(','ln'],['√(','√'],['π'],['e'],['^'],['%'],['('],[')'],['C'],['⌫'],['DEG'],['7'],['8'],['9'],['÷'],['×'],['4'],['5'],['6'],['−'],['+'],['1'],['2'],['3'],['0'],['.'],['=']];
+let deg=true,fresh=false;
+$('#kg').innerHTML=KEYS.map(k=>`<button class="${/[\d.]/.test(k[0])?'':'g'}${k[0]=='='?' eq':''}" data-k="${k[0]}">${k[1]||k[0]}</button>`).join('');
+$('#kb').onclick=()=>$('#kc').classList.toggle('open');
+function ev(x){let t=x.replace(/e/g,'E').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\^/g,'**').replace(/π/g,'PI').replace(/√\(/g,'sqrt(').replace(/sin\(/g,'S(').replace(/cos\(/g,'C(').replace(/tan\(/g,'T(').replace(/log\(/g,'lg(').replace(/%/g,'/100');
+t=t.replace(/(\d|\)|PI|E)(?=(PI|E|S\(|C\(|T\(|sqrt\(|ln\(|lg\(|\())/g,'$1*');
+if(!/^[\d+\-*\/().\s]*$/.test(t.replace(/sqrt|ln|lg|PI|[SCTE]/g,'')))throw 0;
+const r=(a=>x=>Math[a]((deg?x*Math.PI/180:x)));
+const v=new Function('S','C','T','sqrt','ln','lg','PI','E','"use strict";return ('+t+')')(r('sin'),r('cos'),r('tan'),Math.sqrt,Math.log,Math.log10,Math.PI,Math.E);
+if(!isFinite(v))throw 0;return Math.abs(v)<1e-12?0:parseFloat(v.toPrecision(12))}
+$('#kg').onclick=e=>{const k=e.target.dataset.k;if(k==null)return;const d=$('#kd');
+if(k=='C'){d.value='';$('#kr').textContent='\u00a0'}
+else if(k=='⌫'){d.value=d.value.replace(/(sin\(|cos\(|tan\(|log\(|ln\(|√\(|.)$/,'')}
+else if(k=='DEG'){deg=!deg;e.target.textContent=deg?'DEG':'RAD'}
+else if(k=='='){try{const r=ev(d.value);$('#kr').textContent=d.value+' =';d.value=String(r);fresh=true}catch(x){$('#kr').textContent='Check the expression'}return}
+else{if(fresh&&!/[+−×÷^%)]/.test(k))d.value='';d.value+=k}
+fresh=false};
+$('#gear').onclick=()=>$('#set').showModal();$('#sx').onclick=()=>$('#set').close();
+theme(get('apex_theme','classic'));
+/* ---------- internet speed lights ---------- */
+async function probe(){let c='r';if(navigator.onLine){const t=performance.now();try{await fetch('https://www.gstatic.com/generate_204',{mode:'no-cors',cache:'no-store'});const d=performance.now()-t;c=d<500?'g':d<1500?'y':'r'}catch(e){c='r'}
+const et=navigator.connection&&navigator.connection.effectiveType;if(/2g/.test(et||''))c='r';else if(et=='3g'&&c=='g')c='y'}
+['G','Y','R'].forEach(x=>$('#n'+x).classList.toggle('on',x.toLowerCase()==c));$('#net').title={g:'Fast internet',y:'Medium internet',r:'Low internet'}[c]}
+probe();setInterval(probe,10000);addEventListener('online',probe);addEventListener('offline',probe);
+/* ---------- init ---------- */
+renderSyl();engLabel();paint();subLbl();document.querySelector('#nav button').classList.add('on');
+</script></body></html>
